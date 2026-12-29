@@ -1,0 +1,28 @@
+name: Build Mod
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: List mod files
+        run: ls -la
+
+      - name: Package mod
+        run: |
+          mkdir -p dist
+          zip -r dist/fa-boost-mod.zip . -x ".git/*" ".github/*" "dist/*"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fa-boost-mod
+          path: dist/fa-boost-mod.zip
